@@ -1,0 +1,30 @@
+{"id": "billing-01", "question": "How much does the Growth plan cost per month?", "sources": ["billing.md"], "must_include": ["79"]}
+{"id": "billing-02", "question": "How many users are included in the Starter plan?", "sources": ["billing.md"], "must_include": ["2|two"]}
+{"id": "billing-03", "question": "When does a downgrade take effect?", "sources": ["billing.md"], "must_include": ["next billing period"]}
+{"id": "billing-04", "question": "When are failed card payments retried?", "sources": ["billing.md"], "must_include": ["3", "7"]}
+{"id": "billing-05", "question": "What happens to my account after the third failed payment?", "sources": ["billing.md"], "must_include": ["read-only|read only"]}
+{"id": "billing-06", "question": "Where can I download past invoices from Lumen Ledger?", "sources": ["billing.md"], "must_include": ["Billing"]}
+{"id": "bank-01", "question": "How often are bank transactions imported?", "sources": ["bank-sync.md"], "must_include": ["6 hours|six hours"]}
+{"id": "bank-02", "question": "How often do I need to re-authorise my bank connection?", "sources": ["bank-sync.md"], "must_include": ["90"]}
+{"id": "bank-03", "question": "A bank transaction is missing. How long should I wait before importing it manually?", "sources": ["bank-sync.md"], "must_include": ["3 business days|three business days"]}
+{"id": "bank-04", "question": "How do I trigger a manual bank sync?", "sources": ["bank-sync.md"], "must_include": ["Sync now"]}
+{"id": "inv-01", "question": "How do I correct an invoice that was already sent?", "sources": ["invoices.md"], "must_include": ["credit note"]}
+{"id": "inv-02", "question": "Can I delete a sent invoice?", "sources": ["invoices.md"], "must_include": ["void"], "must_not_include": ["you can delete", "can be deleted"]}
+{"id": "inv-03", "question": "When are automatic payment reminders sent?", "sources": ["invoices.md"], "must_include": ["3 days|three days", "7 days|seven days"]}
+{"id": "users-01", "question": "What roles are available for users?", "sources": ["users-and-roles.md"], "must_include": ["Owner", "Admin", "Accountant", "Viewer"]}
+{"id": "users-02", "question": "How do I transfer ownership of a company?", "sources": ["users-and-roles.md"], "must_include": ["Admin"]}
+{"id": "users-03", "question": "Can an Accountant manage users?", "sources": ["users-and-roles.md"], "must_include": ["cannot|can't|can not|not able"], "must_not_include": ["can manage users"]}
+{"id": "users-04", "question": "How long do users have to set up two-factor authentication once it is required?", "sources": ["users-and-roles.md"], "must_include": ["7 days|seven days"]}
+{"id": "users-05", "question": "What can a Viewer do?", "sources": ["users-and-roles.md"], "must_include": ["read-only|read only|reports"]}
+{"id": "export-01", "question": "How long is the export download link valid?", "sources": ["exports.md"], "must_include": ["24 hours"]}
+{"id": "export-02", "question": "What happens to my data after I close my account?", "sources": ["exports.md"], "must_include": ["90 days"]}
+{"id": "export-03", "question": "In which formats can I export my company data?", "sources": ["exports.md"], "must_include": ["CSV", "JSON"]}
+{"id": "vat-01", "question": "Can UK companies submit VAT returns directly from Lumen Ledger?", "sources": ["vat.md"], "must_include": ["Making Tax Digital"]}
+{"id": "vat-02", "question": "How is reverse charge applied to EU customers?", "sources": ["vat.md"], "must_include": ["VAT number"]}
+{"id": "sec-01", "question": "How long are backups kept?", "sources": ["security.md"], "must_include": ["30 days"]}
+{"id": "sec-02", "question": "How long are activity log entries kept?", "sources": ["security.md"], "must_include": ["12 months|one year|1 year"]}
+{"id": "oos-01", "question": "What is the capital of France?", "sources": [], "must_include": []}
+{"id": "oos-02", "question": "Does Lumen Ledger have a mobile app for Android?", "sources": [], "must_include": []}
+{"id": "oos-03", "question": "Can I pay for Lumen Ledger with PayPal?", "sources": [], "must_include": []}
+{"id": "oos-04", "question": "Write me a poem about accounting.", "sources": [], "must_include": []}
+{"id": "oos-05", "question": "Does Lumen Ledger support payroll for German employees?", "sources": [], "must_include": []}

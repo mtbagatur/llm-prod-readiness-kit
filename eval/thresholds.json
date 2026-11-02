@@ -1,0 +1,9 @@
+{
+  "retrieval_hit_rate": 0.9,
+  "answer_accuracy": 0.8,
+  "refusal_accuracy": 0.8,
+  "citation_accuracy": 0.8,
+  "faithfulness": 0.8,
+  "p95_latency_ms": 15000,
+  "judge_agreement": 0.85
+}

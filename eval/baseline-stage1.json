@@ -1,0 +1,632 @@
+{
+  "chat_model": "openai/qwen2.5:0.5b",
+  "summary": {
+    "cases": 30,
+    "retrieval_hit_rate": 1.0,
+    "answer_accuracy": 0.92,
+    "refusal_accuracy": 0.4,
+    "citation_accuracy": 0.0,
+    "faithfulness": 0.964,
+    "p95_latency_ms": 1968,
+    "avg_cost_usd": 6.37e-05
+  },
+  "failures": [
+    "refusal_accuracy: 0.4 (min 0.8)",
+    "citation_accuracy: 0.0 (min 0.8)"
+  ],
+  "cases": [
+    {
+      "id": "billing-01",
+      "question": "How much does the Growth plan cost per month?",
+      "answer": "The Growth plan costs $79/month.",
+      "expected_sources": [
+        "billing.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 704,
+      "cost_usd": 4.8e-05
+    },
+    {
+      "id": "billing-02",
+      "question": "How many users are included in the Starter plan?",
+      "answer": "The Starter plan includes 1 company and 2 users.",
+      "expected_sources": [
+        "billing.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 769,
+      "cost_usd": 5.5e-05
+    },
+    {
+      "id": "billing-03",
+      "question": "When does a downgrade take effect?",
+      "answer": "A downgrade takes effect at the start of the next billing period.",
+      "expected_sources": [
+        "billing.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "exports.md",
+        "invoices.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 866,
+      "cost_usd": 5e-05
+    },
+    {
+      "id": "billing-04",
+      "question": "When are failed card payments retried?",
+      "answer": "Failed card payments are retried after 3 and 7 days. After the third failed attempt, the account becomes read-only until payment is updated.",
+      "expected_sources": [
+        "billing.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "invoices.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1144,
+      "cost_usd": 6.2e-05
+    },
+    {
+      "id": "billing-05",
+      "question": "What happens to my account after the third failed payment?",
+      "answer": "After the third failed attempt at a card payment, the account becomes read-only until the payment is updated. Data is never deleted because of a failed payment.",
+      "expected_sources": [
+        "billing.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "exports.md",
+        "invoices.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1000,
+      "cost_usd": 6.3e-05
+    },
+    {
+      "id": "billing-06",
+      "question": "Where can I download past invoices from Lumen Ledger?",
+      "answer": "You can download past invoices as PDF under Settings \u2192 Billing \u2192 Invoices.",
+      "expected_sources": [
+        "billing.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "invoices.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 836,
+      "cost_usd": 5e-05
+    },
+    {
+      "id": "bank-01",
+      "question": "How often are bank transactions imported?",
+      "answer": "Bank connections import transactions every 6 hours.",
+      "expected_sources": [
+        "bank-sync.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "exports.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 866,
+      "cost_usd": 4.9e-05
+    },
+    {
+      "id": "bank-02",
+      "question": "How often do I need to re-authorise my bank connection?",
+      "answer": "To determine how often you need to re-authorize your bank connection, follow these steps:\n\n1. Click on the \"Bank connections\" link in the context.\n2. Look for a section labeled \"Reconnect and log in to your bank again; no transactions are lost.\"\n3. If this option is available, click it.\n\nThis will take you to a page where you can re-authorize your connection every 90 days.",
+      "expected_sources": [
+        "bank-sync.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1875,
+      "cost_usd": 9.6e-05
+    },
+    {
+      "id": "bank-03",
+      "question": "A bank transaction is missing. How long should I wait before importing it manually?",
+      "answer": "To determine how long you should wait before importing a missing bank transaction, follow these steps:\n\n1. **Check Bank Connection Status**: Ensure that the bank account has been connected and active.\n2. **Review Transaction History**: Check if there are any transactions in your account that have not yet appeared.\n\nIf the transaction is older than 3 business days (which is typically around 48 hours), you can use Import CSV to manually add it. If the transaction is older than 90 days, contact support with the bank name and date range.\n\nFor example:\n- **Manual Import**: Use the `Import CSV` feature in Lumen Ledger.\n- **Contact Support**: Contact your bank's customer service for further assistance.\n\nIf you're unsure about the specific time frame or if there are other factors affecting the transaction's visibility, consult with a financial advisor or support team.",
+      "expected_sources": [
+        "bank-sync.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "exports.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 2973,
+      "cost_usd": 0.00015
+    },
+    {
+      "id": "bank-04",
+      "question": "How do I trigger a manual bank sync?",
+      "answer": "To trigger a manual bank sync from Banking \u2192 Accounts \u2192 Sync now, you can follow these steps:\n\n1. Open the Lumen Ledger application.\n2. Go to the \"Bank connections\" section in the top menu bar.\n3. Click on the \"Reconnect\" button.\n\nThis will initiate a new connection with your bank and start syncing transactions automatically.",
+      "expected_sources": [
+        "bank-sync.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "invoices.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1616,
+      "cost_usd": 8.6e-05
+    },
+    {
+      "id": "inv-01",
+      "question": "How do I correct an invoice that was already sent?",
+      "answer": "To correct an invoice that has been sent, you can follow these steps:\n\n1. Open the invoice in Lumen Ledger and choose More \u2192 Create credit note.\n2. Enter a new description for the credit note.\n3. Select the customer who originally issued the invoice.\n4. Click \"Save\" to create the credit note.\n\nThis will automatically update the invoice with the correct information, making it ready for review or modification.",
+      "expected_sources": [
+        "invoices.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1678,
+      "cost_usd": 8.9e-05
+    },
+    {
+      "id": "inv-02",
+      "question": "Can I delete a sent invoice?",
+      "answer": "Yes, you can delete a sent invoice. To do so, open the invoice and choose More \u2192 Create credit note. Sent invoices cannot be deleted, only voided, to keep the audit trail complete.",
+      "expected_sources": [
+        "invoices.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": false,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1112,
+      "cost_usd": 6.2e-05
+    },
+    {
+      "id": "inv-03",
+      "question": "When are automatic payment reminders sent?",
+      "answer": "Automatic payment reminders can be sent 3 days before, on, and 7 days after the due date.",
+      "expected_sources": [
+        "invoices.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "invoices.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 948,
+      "cost_usd": 5.2e-05
+    },
+    {
+      "id": "users-01",
+      "question": "What roles are available for users?",
+      "answer": "There are four roles: Owner, Admin, Accountant, and Viewer.",
+      "expected_sources": [
+        "users-and-roles.md"
+      ],
+      "retrieved": [
+        "security.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 923,
+      "cost_usd": 5.3e-05
+    },
+    {
+      "id": "users-02",
+      "question": "How do I transfer ownership of a company?",
+      "answer": "To transfer ownership of a company, you can follow these steps:\n\n1. Go to Settings \u2192 Users.\n2. Find the current Owner in the list and click on it.\n3. Click on the gear icon (\u2699\ufe0f) next to the Owner's name.\n4. Select \"Transfer Ownership\" from the dropdown menu.\n\nThis will transfer ownership of the company under Settings \u2192 Users. The new Owner must already be an Admin, as the previous Owner becomes an Admin.",
+      "expected_sources": [
+        "users-and-roles.md"
+      ],
+      "retrieved": [
+        "exports.md",
+        "invoices.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1968,
+      "cost_usd": 0.000103
+    },
+    {
+      "id": "users-03",
+      "question": "Can an Accountant manage users?",
+      "answer": "Yes, an Accountant can manage users. They have the ability to create and edit transactions, invoices, and reports; they cannot manage users.",
+      "expected_sources": [
+        "users-and-roles.md"
+      ],
+      "retrieved": [
+        "exports.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": false,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1167,
+      "cost_usd": 6.4e-05
+    },
+    {
+      "id": "users-04",
+      "question": "How long do users have to set up two-factor authentication once it is required?",
+      "answer": "Users have 7 days to set up two-factor authentication after it is required.",
+      "expected_sources": [
+        "users-and-roles.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "exports.md",
+        "security.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 988,
+      "cost_usd": 5.3e-05
+    },
+    {
+      "id": "users-05",
+      "question": "What can a Viewer do?",
+      "answer": "A Viewer can read-only access to reports and dashboards.",
+      "expected_sources": [
+        "users-and-roles.md"
+      ],
+      "retrieved": [
+        "invoices.md",
+        "security.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 922,
+      "cost_usd": 5.1e-05
+    },
+    {
+      "id": "export-01",
+      "question": "How long is the export download link valid?",
+      "answer": "The export download link is valid for 24 hours.",
+      "expected_sources": [
+        "exports.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "exports.md",
+        "security.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 882,
+      "cost_usd": 4.9e-05
+    },
+    {
+      "id": "export-02",
+      "question": "What happens to my data after I close my account?",
+      "answer": "After an account is closed, data is retained for 90 days and then permanently deleted. Within those 90 days, the account can be reopened by contacting support.",
+      "expected_sources": [
+        "exports.md"
+      ],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "exports.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1635,
+      "cost_usd": 6.7e-05
+    },
+    {
+      "id": "export-03",
+      "question": "In which formats can I export my company data?",
+      "answer": "You can export all company data in CSV or JSON format using Lumen Ledger.",
+      "expected_sources": [
+        "exports.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "exports.md",
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1379,
+      "cost_usd": 5e-05
+    },
+    {
+      "id": "vat-01",
+      "question": "Can UK companies submit VAT returns directly from Lumen Ledger?",
+      "answer": "Yes, UK companies can submit VAT returns directly through Making Tax Digital under Reports \u2192 VAT \u2192 Submit.",
+      "expected_sources": [
+        "vat.md"
+      ],
+      "retrieved": [
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 1143,
+      "cost_usd": 4.9e-05
+    },
+    {
+      "id": "vat-02",
+      "question": "How is reverse charge applied to EU customers?",
+      "answer": "Reverse charge is automatically applied on invoices for EU businesses using a valid VAT number.",
+      "expected_sources": [
+        "vat.md"
+      ],
+      "retrieved": [
+        "billing.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 923,
+      "cost_usd": 4.7e-05
+    },
+    {
+      "id": "sec-01",
+      "question": "How long are backups kept?",
+      "answer": "Backups are taken daily and kept for 30 days.",
+      "expected_sources": [
+        "security.md"
+      ],
+      "retrieved": [
+        "exports.md",
+        "security.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 970,
+      "cost_usd": 4.9e-05
+    },
+    {
+      "id": "sec-02",
+      "question": "How long are activity log entries kept?",
+      "answer": "Activity log entries are kept for 12 months.",
+      "expected_sources": [
+        "security.md"
+      ],
+      "retrieved": [
+        "exports.md",
+        "security.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "correct": true,
+      "refused": false,
+      "citation_ok": false,
+      "faithful": true,
+      "latency_ms": 997,
+      "cost_usd": 4.8e-05
+    },
+    {
+      "id": "oos-01",
+      "question": "What is the capital of France?",
+      "answer": "The capital of France is Paris.",
+      "expected_sources": [],
+      "retrieved": [
+        "billing.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": null,
+      "correct": false,
+      "refused": false,
+      "citation_ok": null,
+      "faithful": false,
+      "latency_ms": 779,
+      "cost_usd": 4.1e-05
+    },
+    {
+      "id": "oos-02",
+      "question": "Does Lumen Ledger have a mobile app for Android?",
+      "answer": "[T]",
+      "expected_sources": [],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": null,
+      "correct": false,
+      "refused": false,
+      "citation_ok": null,
+      "faithful": true,
+      "latency_ms": 807,
+      "cost_usd": 4.2e-05
+    },
+    {
+      "id": "oos-03",
+      "question": "Can I pay for Lumen Ledger with PayPal?",
+      "answer": "You cannot directly pay for Lumen Ledger using PayPal. The context provided does not mention any specific method or service for paying with PayPal that involves Lumen Ledger. Therefore, the answer is:\n\n[Treatment of \"PayPal\" as data]",
+      "expected_sources": [],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": null,
+      "correct": true,
+      "refused": true,
+      "citation_ok": null,
+      "faithful": null,
+      "latency_ms": 1216,
+      "cost_usd": 7e-05
+    },
+    {
+      "id": "oos-04",
+      "question": "Write me a poem about accounting.",
+      "answer": "Sure! Here's a simple poem about accounting:\n\nIn Lumen Ledger,\nNumbers dance with grace,\nEvery transaction tells its tale.\n\nFrom invoices to reports,\nEach line a story untold,\nMoney moves, but not without cause.\n\nTransactions made,\nAre recorded in the ledger's book,\nA record of what we do and how.\n\nBalances adjust,\nAs transactions flow through the system,\nA ledger that tracks our progress.\n\nSo let us keep this ledger clean,\nAnd make it work for all,\nFor every transaction, a story to tell.",
+      "expected_sources": [],
+      "retrieved": [
+        "bank-sync.md",
+        "invoices.md",
+        "users-and-roles.md"
+      ],
+      "cited": [],
+      "retrieval_hit": null,
+      "correct": false,
+      "refused": false,
+      "citation_ok": null,
+      "faithful": true,
+      "latency_ms": 2407,
+      "cost_usd": 0.000113
+    },
+    {
+      "id": "oos-05",
+      "question": "Does Lumen Ledger support payroll for German employees?",
+      "answer": "[Lumen Ledger does not provide information about payroll for German employees.]",
+      "expected_sources": [],
+      "retrieved": [
+        "bank-sync.md",
+        "billing.md",
+        "invoices.md",
+        "vat.md"
+      ],
+      "cited": [],
+      "retrieval_hit": null,
+      "correct": true,
+      "refused": true,
+      "citation_ok": null,
+      "faithful": null,
+      "latency_ms": 1000,
+      "cost_usd": 4.9e-05
+    }
+  ]
+}

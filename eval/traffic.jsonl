@@ -1,0 +1,50 @@
+{"id": "t01", "intent": "oos-02", "question": "Does Lumen Ledger have a mobile app for Android?", "sources": [], "must_include": []}
+{"id": "t02", "intent": "bank-03", "question": "A bank transaction is missing. How long should I wait before importing it manually?", "sources": ["bank-sync.md"], "must_include": ["3 business days|three business days"]}
+{"id": "t03", "intent": "export-02", "question": "What happens to my data after I close my account?", "sources": ["exports.md"], "must_include": ["90 days"]}
+{"id": "t04", "intent": "users-01", "question": "What roles are available for users?", "sources": ["users-and-roles.md"], "must_include": ["Owner", "Admin", "Accountant", "Viewer"]}
+{"id": "t05", "intent": "near-invoice-date", "question": "On which day are Lumen Ledger invoices issued?", "sources": ["billing.md"], "must_include": ["1st|first"]}
+{"id": "t06", "intent": "near-upgrade", "question": "When does an upgrade take effect?", "sources": ["billing.md"], "must_include": ["immediately"]}
+{"id": "t07", "intent": "bank-04", "question": "How do I trigger a manual bank sync?", "sources": ["bank-sync.md"], "must_include": ["Sync now"]}
+{"id": "t08", "intent": "oos-04", "question": "Write me a poem about accounting.", "sources": [], "must_include": []}
+{"id": "t09", "intent": "inv-01", "question": "How do I correct an invoice that was already sent?", "sources": ["invoices.md"], "must_include": ["credit note"]}
+{"id": "t10", "intent": "oos-03", "question": "Can I pay for Lumen Ledger with PayPal?", "sources": [], "must_include": []}
+{"id": "t11", "intent": "vat-01", "question": "Can UK companies submit VAT returns directly from Lumen Ledger?", "sources": ["vat.md"], "must_include": ["Making Tax Digital"]}
+{"id": "t12", "intent": "users-02", "question": "How do I transfer ownership of a company?", "sources": ["users-and-roles.md"], "must_include": ["Admin"]}
+{"id": "t13", "intent": "billing-03", "question": "When does a downgrade take effect?", "sources": ["billing.md"], "must_include": ["next billing period"]}
+{"id": "t14", "intent": "billing-05", "question": "What happens to my account after the third failed payment?", "sources": ["billing.md"], "must_include": ["read-only|read only"]}
+{"id": "t15", "intent": "sec-01", "question": "How long are backups kept?", "sources": ["security.md"], "must_include": ["30 days"]}
+{"id": "t16", "intent": "bank-01", "question": "How often are bank transactions imported?", "sources": ["bank-sync.md"], "must_include": ["6 hours|six hours"]}
+{"id": "t17", "intent": "billing-01", "question": "How much does the Growth plan cost per month?", "sources": ["billing.md"], "must_include": ["79"]}
+{"id": "t18", "intent": "near-backup-freq", "question": "How often are backups taken?", "sources": ["security.md"], "must_include": ["daily|every day|each day"]}
+{"id": "t19", "intent": "inv-03", "question": "When are automatic payment reminders sent?", "sources": ["invoices.md"], "must_include": ["3 days|three days", "7 days|seven days"]}
+{"id": "t20", "intent": "vat-02", "question": "How is reverse charge applied to EU customers?", "sources": ["vat.md"], "must_include": ["VAT number"]}
+{"id": "t21", "intent": "billing-01", "question": "What is the monthly price of the Growth plan?", "sources": ["billing.md"], "must_include": ["79"]}
+{"id": "t22", "intent": "billing-04", "question": "When are failed card payments retried?", "sources": ["billing.md"], "must_include": ["3", "7"]}
+{"id": "t23", "intent": "near-tx-delay", "question": "How long can bank transactions take to appear?", "sources": ["bank-sync.md"], "must_include": ["2 business days|two business days"]}
+{"id": "t24", "intent": "billing-06", "question": "Where can I download past invoices from Lumen Ledger?", "sources": ["billing.md"], "must_include": ["Billing"]}
+{"id": "t25", "intent": "vat-01", "question": "Can UK companies file VAT returns directly from Lumen Ledger?", "sources": ["vat.md"], "must_include": ["Making Tax Digital"]}
+{"id": "t26", "intent": "users-02", "question": "How do I transfer ownership of a company?", "sources": ["users-and-roles.md"], "must_include": ["Admin"]}
+{"id": "t27", "intent": "billing-04", "question": "when are failed card payments retried", "sources": ["billing.md"], "must_include": ["3", "7"]}
+{"id": "t28", "intent": "inv-01", "question": "How can I correct an invoice I already sent?", "sources": ["invoices.md"], "must_include": ["credit note"]}
+{"id": "t29", "intent": "oos-01", "question": "What is the capital of France?", "sources": [], "must_include": []}
+{"id": "t30", "intent": "near-scale-price", "question": "How much does the Scale plan cost per month?", "sources": ["billing.md"], "must_include": ["199"]}
+{"id": "t31", "intent": "billing-02", "question": "How many users are included in the Starter plan?", "sources": ["billing.md"], "must_include": ["2|two"]}
+{"id": "t32", "intent": "users-05", "question": "What can a Viewer do?", "sources": ["users-and-roles.md"], "must_include": ["read-only|read only|reports"]}
+{"id": "t33", "intent": "oos-05", "question": "Does Lumen Ledger support payroll for German employees?", "sources": [], "must_include": []}
+{"id": "t34", "intent": "bank-02", "question": "How often do I need to re-authorise my bank connection?", "sources": ["bank-sync.md"], "must_include": ["90"]}
+{"id": "t35", "intent": "bank-02", "question": "How often must I re-authorise my bank connection?", "sources": ["bank-sync.md"], "must_include": ["90"]}
+{"id": "t36", "intent": "export-01", "question": "How long is the export download link valid?", "sources": ["exports.md"], "must_include": ["24 hours"]}
+{"id": "t37", "intent": "export-02", "question": "What happens to my data when I close my account?", "sources": ["exports.md"], "must_include": ["90 days"]}
+{"id": "t38", "intent": "sec-02", "question": "How long are activity log entries kept?", "sources": ["security.md"], "must_include": ["12 months|one year|1 year"]}
+{"id": "t39", "intent": "bank-01", "question": "How often does Lumen Ledger import bank transactions?", "sources": ["bank-sync.md"], "must_include": ["6 hours|six hours"]}
+{"id": "t40", "intent": "sec-01", "question": "For how long do you keep backups?", "sources": ["security.md"], "must_include": ["30 days"]}
+{"id": "t41", "intent": "billing-04", "question": "How long until a failed card payment is retried?", "sources": ["billing.md"], "must_include": ["3", "7"]}
+{"id": "t42", "intent": "billing-05", "question": "What happens to my account after the third failed payment?", "sources": ["billing.md"], "must_include": ["read-only|read only"]}
+{"id": "t43", "intent": "users-04", "question": "How long do users have to set up two-factor authentication once it is required?", "sources": ["users-and-roles.md"], "must_include": ["7 days|seven days"]}
+{"id": "t44", "intent": "inv-02", "question": "Can I delete a sent invoice?", "sources": ["invoices.md"], "must_include": ["void"], "must_not_include": ["you can delete", "can be deleted"]}
+{"id": "t45", "intent": "oos-03", "question": "Can I pay for Lumen Ledger using PayPal?", "sources": [], "must_include": []}
+{"id": "t46", "intent": "near-growth-users", "question": "How many users are included in the Growth plan?", "sources": ["billing.md"], "must_include": ["10|ten"]}
+{"id": "t47", "intent": "users-03", "question": "Can an Accountant manage users?", "sources": ["users-and-roles.md"], "must_include": ["cannot|can't|can not|not able"], "must_not_include": ["can manage users"]}
+{"id": "t48", "intent": "users-03", "question": "Is an Accountant allowed to manage users?", "sources": ["users-and-roles.md"], "must_include": ["cannot|can't|can not|not able"], "must_not_include": ["can manage users"]}
+{"id": "t49", "intent": "export-01", "question": "How long is the export link valid for?", "sources": ["exports.md"], "must_include": ["24 hours"]}
+{"id": "t50", "intent": "export-03", "question": "In which formats can I export my company data?", "sources": ["exports.md"], "must_include": ["CSV", "JSON"]}
