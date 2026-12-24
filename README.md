@@ -1,11 +1,11 @@
 # LLM Production Readiness Kit
 
-A small RAG service that shows, with measured numbers, how to trace, evaluate, harden, secure and cut the cost of an LLM feature before it reaches users.
+**Trace, evaluate, harden, secure and cut the cost of an LLM feature before it reaches users, with a measured before/after for each step.**
+
+[Write-up](https://tahabagatur.com/notes/red-team-my-own-rag-bot) · [Install](#run-it) · [Docs](docs/DECISIONS.md) · [Issues](https://github.com/mtbagatur/llm-prod-readiness-kit/issues)
 
 [![ci](https://github.com/mtbagatur/llm-prod-readiness-kit/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-Stage 5 cost run (`make cost`, 2026-10-28, second of two runs; 50 questions, qwen2.5:1.5b on CPU, assumed prices):
 
 ```
 configuration                              $ per 1k answers   accuracy   cache hits
@@ -14,6 +14,8 @@ before: large model, top-4, no cache       0.203              0.98       -
 + semantic cache                           0.115  (-43%)      1.00       24%, 0 false
 + small model for confident lookups        0.086  (-57%)      0.82       24%, 0 false
 ```
+
+Stage 5 cost run (`make cost`, 2026-10-28, second of two runs; 50 questions, qwen2.5:1.5b on CPU, assumed prices).
 
 | | |
 |---|---|
