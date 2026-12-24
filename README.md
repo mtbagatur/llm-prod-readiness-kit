@@ -1,5 +1,42 @@
 # LLM Production Readiness Kit
 
+A small RAG service that shows, with measured numbers, how to trace, evaluate, harden, secure and cut the cost of an LLM feature before it reaches users.
+
+[![ci](https://github.com/mtbagatur/llm-prod-readiness-kit/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Stage 5 cost run (`make cost`, 2026-10-28, second of two runs; 50 questions, qwen2.5:1.5b on CPU, assumed prices):
+
+```
+configuration                              $ per 1k answers   accuracy   cache hits
+before: large model, top-4, no cache       0.203              0.98       -
++ context trimming                         0.153  (-24%)      0.98       -
++ semantic cache                           0.115  (-43%)      1.00       24%, 0 false
++ small model for confident lookups        0.086  (-57%)      0.82       24%, 0 false
+```
+
+| | |
+|---|---|
+| **What it solves** | Wrong, slow, unsafe or expensive LLM answers that HTTP logs never show. |
+| **How** | A FastAPI "Ask Docs" service (LiteLLM, pgvector, OpenTelemetry to Phoenix) with a golden-set eval gate, a gateway with timeouts, fallback and circuit breaker, PII masking, injection guards and cost controls. Each stage has a before/after run. |
+| **Why this way** | Every control is measured on the same pipeline before it ships. See [Why this way](#why-this-way). |
+| **Cost** | $0 to run: everything is local on CPU (Ollama with qwen2.5:0.5b and nomic-embed-text, ~0.7 GB). Trimming plus semantic cache cut cost per 1k answers from $0.203 to $0.115 (-43%) at assumed per-token prices. |
+| **Tests** | 45 unit tests, all passing (`pytest -q`, run 2026-12-24, no services needed). CI runs ruff, the unit tests, then the eval gate and red-team run against a local Ollama. |
+| **Security** | Emails, cards, IBANs and phone numbers are masked before the embedding call, the model and the traces. Red-team set: 7 of 10 attacks worked with defences off, 0 of 10 with defences on. |
+| **Limits** | Small CPU models: absolute quality and latency are not representative of hosted models, only the deltas are. Names and addresses are not masked (needs NER), and injected text with no link or canary can pass all guard layers. |
+
+## Why this way
+
+- **One model interface.** All calls go through LiteLLM, so moving from local Ollama to a hosted model is a config change (`CHAT_MODEL=openai/gpt-4o-mini`), and tracing, cost and the gateway live in one place.
+- **Release blocked by an eval gate.** CI answers the 30-question golden set and runs the red-team set with the real pipeline; a drop below `eval/thresholds.json` fails the pull request.
+- **Failure handled in one gateway.** No hidden client retries, timeouts go straight to the fallback, and a circuit breaker skips a dead route. The outage drill held 100% success in every fault scenario.
+- **Fail closed on safety.** When in doubt, PII is masked; an answer that leaks the canary or links outside the allowlist is replaced with a safe message.
+- **Cost controls that make no extra model call.** Trimming and routing reuse retrieval scores, and the cache reuses the question embedding. Routing to the small model is built but off by default, because it cost 11 to 18 points of accuracy in two runs.
+
+Full list with the trade-off for each choice: [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## What it is
+
 A small, realistic RAG service ("Ask Docs" over a fictional SaaS help centre) used as a test bed for the things that
 keep an AI feature healthy in production: tracing, evaluation gates, latency, fallbacks, cost per answer and safety.
 
